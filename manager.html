@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>页面字段映射工作台</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="workspace-page">
+    <main id="app" class="popup">
+      <header class="popup__header">
+        <div>
+          <h1>页面字段映射助手</h1>
+          <p id="workspace-subtitle">检查提取结果、恢复模板映射，并把 A 页值粘贴到当前页面。</p>
+          <div id="workspace-mode-badge" class="workspace-mode-badge"></div>
+          <div id="workspace-page-context" class="workspace-page-context"></div>
+        </div>
+      </header>
+      <section class="popup__panel popup__panel--wide" data-panel-mode="shared">
+        <strong>状态</strong>
+        <p id="status-text">准备就绪</p>
+        <p id="capture-mode-text" class="capture-mode-text">当前提取模式：未开始</p>
+      </section>
+      <section class="popup__panel" data-panel-mode="shared">
+        <div class="panel-heading">
+          <strong>模板</strong>
+        </div>
+        <label class="stack">
+          <span>已保存模板</span>
+          <select id="template-select"></select>
+        </label>
+        <label class="stack">
+          <span>模板名称</span>
+          <input id="template-name" type="text" placeholder="例如：合同列表 A -> 销售合同 B" />
+        </label>
+        <div class="button-row">
+          <button id="save-template" class="button button--primary" type="button">保存模板</button>
+          <button id="extract-template-source" class="button" type="button">按模板提取 A</button>
+        </div>
+      </section>
+      <section class="popup__panel" data-panel-mode="extract">
+        <div class="panel-heading">
+          <strong>A 页字段</strong>
+          <div class="button-row">
+            <button id="start-extract" class="button button--primary" type="button">手动提取 A</button>
+            <button id="clear-source" class="button" type="button">清空</button>
+          </div>
+        </div>
+        <ul id="source-fields" class="field-list"></ul>
+      </section>
+      <section class="popup__panel" data-panel-mode="map">
+        <div class="panel-heading">
+          <strong>B 页字段</strong>
+          <button id="scan-targets" class="button button--primary" type="button">提取 B 页字段</button>
+        </div>
+        <ul id="target-fields" class="field-list"></ul>
+      </section>
+      <section class="popup__panel popup__panel--wide" data-panel-mode="map">
+        <div class="panel-heading">
+          <strong>字段映射</strong>
+        </div>
+        <ul id="mapping-list" class="field-list"></ul>
+        <button id="paste-fields" class="button button--primary button--wide" type="button">粘贴到当前 B 页</button>
+      </section>
+      <section class="popup__panel popup__panel--wide" data-panel-mode="map">
+        <div class="panel-heading">
+          <strong>执行结果</strong>
+        </div>
+        <ul id="results-list" class="field-list"></ul>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
